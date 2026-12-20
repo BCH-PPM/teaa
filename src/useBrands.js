@@ -10,7 +10,9 @@ export function useBrands() {
 
   useEffect(() => {
     if (!db) { setBrands(withIds(DEFAULT_BRANDS)); return }
-    return onValue(
+    // إذا تأخر الاتصال، اعرض الوزنات الأساسية لين توصل البيانات
+    const t = setTimeout(() => setBrands(b => b || withIds(DEFAULT_BRANDS)), 4000)
+    const off = onValue(
       ref(db, 'brands'),
       snap => {
         const v = snap.val()
@@ -24,6 +26,7 @@ export function useBrands() {
       },
       () => { setBrands(withIds(DEFAULT_BRANDS)); setFromDb(false) }
     )
+    return () => { clearTimeout(t); off() }
   }, [])
 
   return { brands, fromDb }

@@ -106,6 +106,7 @@ export default function Calculator() {
         <footer className="foot">
           الوزنات من «وزنات ملك الشواهي» (@shawhe7). المعادلة: كمية الماء × جرام اللتر ÷ 1000.
           الماء الصحي أملاحه بين 100 و150، ولا تغلي الشاي، ضعه بعد ما يهدأ فوران الماء.
+          <div className="by"><span>تصميم</span><img src="/smz-logo.png" alt="SMZ" /></div>
         </footer>
       </section>
     </>

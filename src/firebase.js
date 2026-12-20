@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app'
 import { getDatabase } from 'firebase/database'
 import { getAuth } from 'firebase/auth'
 
+// إعدادات مشروع Firebase: TEAA (teaa-8902f)
 const firebaseConfig = {
   apiKey: 'AIzaSyApX23_xCm34D0G_Jl6QuQxwaKwgcWh13E',
   authDomain: 'teaa-8902f.firebaseapp.com',

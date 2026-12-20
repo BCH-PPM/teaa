@@ -79,6 +79,8 @@ function Panel() {
   const flash = m => { setMsg(m); setTimeout(() => setMsg(''), 2500) }
 
   const seed = async () => {
+    // حماية: لا تكتب فوق بيانات موجودة
+    if ((await get(ref(db, 'brands'))).exists()) return flash('الوزنات موجودة من قبل')
     const obj = {}
     DEFAULT_BRANDS.forEach(b => { obj[push(ref(db, 'brands')).key] = b })
     await set(ref(db, 'brands'), obj)
