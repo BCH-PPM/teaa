@@ -2,19 +2,17 @@ import { initializeApp } from 'firebase/app'
 import { getDatabase } from 'firebase/database'
 import { getAuth } from 'firebase/auth'
 
-// الصق هنا إعدادات مشروعك من Firebase Console
-// (Project settings → Your apps → Web app → firebaseConfig)
 const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
-  authDomain: 'PASTE_PROJECT_ID.firebaseapp.com',
-  databaseURL: 'https://PASTE_PROJECT_ID-default-rtdb.firebaseio.com',
-  projectId: 'PASTE_PROJECT_ID',
-  storageBucket: 'PASTE_PROJECT_ID.appspot.com',
-  messagingSenderId: 'PASTE_SENDER_ID',
-  appId: 'PASTE_APP_ID',
+  apiKey: 'AIzaSyApX23_xCm34D0G_Jl6QuQxwaKwgcWh13E',
+  authDomain: 'teaa-8902f.firebaseapp.com',
+  databaseURL: 'https://teaa-8902f-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'teaa-8902f',
+  storageBucket: 'teaa-8902f.firebasestorage.app',
+  messagingSenderId: '99178566580',
+  appId: '1:99178566580:web:a251a4b9ac22e0d78418e1',
 }
 
-export const configured = !firebaseConfig.apiKey.startsWith('PASTE')
-export const app = configured ? initializeApp(firebaseConfig) : null
-export const db = configured ? getDatabase(app) : null
-export const auth = configured ? getAuth(app) : null
+export const configured = true
+export const app = initializeApp(firebaseConfig)
+export const db = getDatabase(app)
+export const auth = getAuth(app)
