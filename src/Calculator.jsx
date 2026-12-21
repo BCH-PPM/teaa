@@ -12,7 +12,7 @@ const load = (k, d) => { try { const v = localStorage.getItem(k); return v == nu
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* */ } }
 
 export default function Calculator() {
-  const { brands } = useBrands()
+  const { brands } = useBrands({ instant: true })
   const [sel, setSel] = useState(() => load('teaSel', null))
   const [ml, setMl] = useState(() => load('teaMl', 1000))
   const [sweet, setSweet] = useState(() => load('teaSweet', true))
