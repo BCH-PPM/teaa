@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Glass } from './Calculator'
 
 // إيميل التواصل اللي يطلع في «من نحن» و«سياسة الخصوصية»
-export const CONTACT_EMAIL = 'ضع_إيميلك_هنا@example.com'
+export const CONTACT_EMAIL = 'aef4@hotmail.com'
 const SITE = 'وزنات الشاهي'
 
 export const LINKS = [
@@ -32,7 +32,7 @@ export function SiteFooter() {
         {LINKS.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
         <a href="/privacy">سياسة الخصوصية</a>
       </div>
-      <div className="by"><span>تصميم</span><img src="/smz-logo.png" alt="SMZ" /></div>
+      <div className="by">تصميم <b>خميس</b></div>
     </div>
   )
 }
@@ -143,7 +143,7 @@ export function About() {
       </p>
       <h2>تواصل معنا</h2>
       <p>لأي ملاحظة أو نوع شاي تبغاه يضاف: <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></p>
-      <p>تصميم وتطوير SMZ.</p>
+      <p>تصميم وتطوير خميس.</p>
     </Page>
   )
 }

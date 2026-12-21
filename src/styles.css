@@ -57,8 +57,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
 .empty{color:var(--mute);padding:12px 0}
 .foot{color:var(--mute);font-size:13px;padding:8px 0 32px}
 .by{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.by img{height:26px;width:auto;opacity:.85}
-@media (prefers-color-scheme:dark){.by img{filter:invert(1)}}
+.by b{color:var(--red);font-size:16px}
 
 /* admin */
 .btn{min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
