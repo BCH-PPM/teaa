@@ -78,13 +78,25 @@ function Panel() {
 
   const flash = m => { setMsg(m); setTimeout(() => setMsg(''), 2500) }
 
-  const seed = async () => {
-    // حماية: لا تكتب فوق بيانات موجودة
-    if ((await get(ref(db, 'brands'))).exists()) return flash('الوزنات موجودة من قبل')
+  const [confirmReset, setConfirmReset] = useState(false)
+
+  const writeDefaults = async () => {
     const obj = {}
     DEFAULT_BRANDS.forEach(b => { obj[push(ref(db, 'brands')).key] = b })
     await set(ref(db, 'brands'), obj)
+  }
+
+  const seed = async () => {
+    // حماية: لا تكتب فوق بيانات موجودة
+    if ((await get(ref(db, 'brands'))).exists()) return flash('الوزنات موجودة من قبل')
+    await writeDefaults()
     flash('تم إدخال الوزنات الأساسية')
+  }
+
+  const resetAll = async () => {
+    await writeDefaults()
+    setConfirmReset(false)
+    flash('تم استبدال الوزنات بالقائمة المحدثة')
   }
 
   const saveBrand = async (id, data) => {
@@ -162,6 +174,25 @@ function Panel() {
             <div className="btns">
               <button className="btn danger" onClick={async () => { await del(confirmDel); setEdit(null) }}>احذف</button>
               <button className="btn ghost" onClick={() => setConfirmDel(null)}>إلغاء</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="reset">
+        <button className="btn ghost" onClick={() => setConfirmReset(true)}>
+          استبدال كل الوزنات بالقائمة المحدثة ({DEFAULT_BRANDS.length} نوع)
+        </button>
+      </div>
+
+      {confirmReset && (
+        <div className="modal" onClick={() => setConfirmReset(false)}>
+          <div className="card" onClick={e => e.stopPropagation()}>
+            <h2>استبدال كل الوزنات؟</h2>
+            <p>بينحذف كل الموجود الحين ({brands.length} نوع)، بما فيها أي تعديل أو إضافة سويتها، وتنحط مكانها القائمة المحدثة ({DEFAULT_BRANDS.length} نوع). ما تقدر ترجع القديمة بعدها.</p>
+            <div className="btns">
+              <button className="btn danger" onClick={resetAll}>استبدل</button>
+              <button className="btn ghost" onClick={() => setConfirmReset(false)}>إلغاء</button>
             </div>
           </div>
         </div>

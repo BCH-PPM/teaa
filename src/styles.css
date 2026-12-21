@@ -78,7 +78,8 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
 .bar{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
 .bar .search{flex:1}
 .count{color:var(--mute);margin:0 0 8px;font-size:14px}
-.rows{display:grid;gap:8px;padding-bottom:40px}
+.rows{display:grid;gap:8px;padding-bottom:16px}
+.reset{border-top:1px solid var(--line);padding:16px 0 48px;text-align:center}
 .row{background:var(--card);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row.off{opacity:.55}
 .info{flex:1 1 220px}
@@ -102,3 +103,26 @@ legend small{font-weight:400;color:var(--mute)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .push{margin-inline-start:auto}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:30}
+
+/* nav + pages */
+.nav{background:var(--red)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+.nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px;min-height:40px;display:flex;align-items:center}
+.nav a[aria-current=page]{background:#ffffff2e}
+.sitefoot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-bottom:12px}
+.flinks a{color:var(--mute);font-weight:700}
+.sitefoot .by{margin:0;padding:0;border:0}
+.prose{font-size:17px;padding-bottom:16px}
+.prose h2{font-size:26px;color:var(--red);margin:24px 0 6px;line-height:1.2}
+.prose p,.prose li{max-width:65ch}
+.prose .lead{font-size:18px;background:var(--card);border-radius:16px;padding:14px 16px}
+.prose .btn{display:inline-flex;align-items:center;text-decoration:none}
+.grades,.tips{display:grid;gap:10px}
+.grades article,.tips article{background:var(--card);border-radius:16px;padding:14px;display:flex;gap:14px;align-items:flex-start}
+.grades .code{flex:none;min-width:72px;text-align:center;background:var(--red);color:#fff;font-weight:800;border-radius:12px;padding:8px 6px;direction:ltr}
+.grades h2,.tips h2{margin:0;font-size:20px}
+.grades p,.tips p{margin:4px 0 0}
+.grades .ex{color:var(--mute);font-size:15px}
+.tips span{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800}
+.formula{background:var(--red);color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;text-align:center}

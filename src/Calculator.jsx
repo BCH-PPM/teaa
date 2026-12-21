@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useBrands } from './useBrands'
+import { Nav, SiteFooter } from './Pages'
 
 const fmt = v => { const r = Math.round(v * 10) / 10; return r % 1 ? r.toFixed(1) : String(r) }
+const rng = (a, f) => a[0] === a[1] ? 'وزنة ثابتة' : `المدى ${fmt(a[0] * f)} – ${fmt(a[1] * f)} غ`
 const pick = (a, st) => (st === 0 ? a[0] : st === 2 ? a[1] : (a[0] + a[1]) / 2)
 const norm = s => (s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase()
 const PRESETS = [250, 500, 750, 1000, 1500, 2000]
@@ -32,6 +34,7 @@ export default function Calculator() {
 
   return (
     <>
+      <Nav />
       <header className="hdr">
         <div className="wrap">
           <Glass />
@@ -52,12 +55,12 @@ export default function Calculator() {
                   <div className="cell">
                     <small>الشاهي</small>
                     <div className="big">{fmt(pick(tr, st) * f)}<span>غ</span></div>
-                    <div className="rng">المدى {fmt(tr[0] * f)} – {fmt(tr[1] * f)} غ</div>
+                    <div className="rng">{rng(tr, f)}</div>
                   </div>
                   <div className="cell">
                     <small>السكر</small>
                     <div className="big">{sweet ? fmt(pick(b.s, st) * f) : 0}<span>غ</span></div>
-                    <div className="rng">{sweet ? `المدى ${fmt(b.s[0] * f)} – ${fmt(b.s[1] * f)} غ` : 'بدون سكر'}</div>
+                    <div className="rng">{sweet ? rng(b.s, f) : 'بدون سكر'}</div>
                   </div>
                 </div>
                 <div className="kh">
@@ -106,7 +109,7 @@ export default function Calculator() {
         <footer className="foot">
           الوزنات من «وزنات ملك الشواهي» (@shawhe7). المعادلة: كمية الماء × جرام اللتر ÷ 1000.
           الماء الصحي أملاحه بين 100 و150، ولا تغلي الشاي، ضعه بعد ما يهدأ فوران الماء.
-          <div className="by"><span>تصميم</span><img src="/smz-logo.png" alt="SMZ" /></div>
+          <SiteFooter />
         </footer>
       </section>
     </>
